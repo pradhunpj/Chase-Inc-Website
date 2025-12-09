@@ -12,16 +12,16 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Opportunities from './pages/Opportunities';
 import Gallery from './pages/Gallery';
-
+import Background from './components/Background';
 
 export default function App() {
   return (
     <Router>
-      <div className="font-sans text-slate-900 bg-slate-50 min-h-screen flex flex-col">
+      <div className="font-sans text-slate-900  min-h-screen flex flex-col">
         
         {/* Navbar stays fixed at the top */}
         <Navbar />
-        
+        <Background />
         {/* The 'flex-grow' ensures the footer is pushed to the bottom even if content is short */}
         <div className="flex-grow">
           <Routes>
@@ -32,7 +32,6 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/opportunities" element={<Opportunities />} />
             <Route path="/gallery" element={<Gallery />} />
-            <Route path="/admin-upload" element={<UploadWidget />} />
           </Routes>
         </div>
         

@@ -18,7 +18,7 @@ export default function Opportunities() {
   const navigate = useNavigate(); // Hook for navigation
 
   return (
-    <section id="opportunities" className="py-24 bg-white relative overflow-hidden">
+    <section id="opportunities" className="py-24 bg-white/50 backdrop-blur relative overflow-hidden">
       <div className="container mx-auto px-6">
         
         <SectionHeading 

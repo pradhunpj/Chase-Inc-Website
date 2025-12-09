@@ -52,7 +52,7 @@ const teamMembers = [
 
 export default function AboutUs() {
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className="py-20 bg-white/50 backdrop-blur">
       <div className="container mx-auto px-6">
         
         {/* --- PART 1: MANAGING DIRECTOR'S MESSAGE --- */}

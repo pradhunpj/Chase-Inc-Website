@@ -1,31 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import FadeIn from '../components/FadeIn';
 import SectionHeading from '../components/SectionHeading';
-import { collection, getDocs } from 'firebase/firestore'; 
-import { db } from '../firebase.js'; 
+
+// --- ADD YOUR IMAGE LINKS HERE ---
+// Simply add more objects to this array to add more photos
+const galleryImages = [
+  { id: 1, src: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80" },
+  { id: 2, src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80" },
+  { id: 3, src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" },
+  { id: 4, src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80" },
+  { id: 5, src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" },
+  { id: 6, src: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&q=80" },
+  // Example of adding a new one:
+  // { id: 7, src: "https://your-image-link.com/photo.jpg" },
+];
 
 export default function Gallery() {
-  const [galleryImages, setGalleryImages] = useState([]); 
-  const [loading, setLoading] = useState(true);
-
-  // Fetch data from Firebase when page loads
+  
   useEffect(() => {
-    const fetchImages = async () => {
-      try {
-        const querySnapshot = await getDocs(collection(db, "gallery"));
-        const imagesData = querySnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data() 
-        }));
-        setGalleryImages(imagesData);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching gallery:", error);
-        setLoading(false);
-      }
-    };
-
-    fetchImages();
     window.scrollTo(0, 0);
   }, []);
 
@@ -54,36 +46,26 @@ export default function Gallery() {
       <div className="container mx-auto px-6 py-20">
         <SectionHeading subtitle="Our Moments" title="Life at Chase Inc." align="center" />
 
-        {/* LOADING STATE */}
-        {loading && (
-          <div className="text-center py-20">
-            <div className="w-16 h-16 border-4 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-slate-500">Loading memories...</p>
-          </div>
-        )}
-
-        {/* GALLERY GRID (No Filters) */}
-        {!loading && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryImages.map((img, index) => (
-              <FadeIn key={img.id} delay={index * 50}>
-                <div className="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-200">
-                  <img 
-                    src={img.src} 
-                    alt="Gallery Moment" 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  {/* Subtle dark overlay on hover */}
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        )}
+        {/* GALLERY GRID */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {galleryImages.map((img, index) => (
+            <FadeIn key={img.id} delay={index * 50}>
+              <div className="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-200">
+                <img 
+                  src={img.src} 
+                  alt="Gallery Moment" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                {/* Subtle dark overlay on hover */}
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
         
         {/* Empty State */}
-        {!loading && galleryImages.length === 0 && (
-          <p className="text-center text-slate-500 mt-10">No photos uploaded yet.</p>
+        {galleryImages.length === 0 && (
+          <p className="text-center text-slate-500 mt-10">No photos added yet.</p>
         )}
 
       </div>

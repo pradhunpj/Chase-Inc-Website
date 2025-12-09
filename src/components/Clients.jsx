@@ -23,7 +23,7 @@ const clients = [
 
 export default function Clients() {
   return (
-    <section id="clients" className="py-24 bg-slate-50 border-y border-slate-200">
+    <section id="clients" className="py-24 bg-white/50 backdrop-blur border-y border-slate-200">
       <div className="container mx-auto px-6">
         <SectionHeading 
           subtitle="Trusted Partners"

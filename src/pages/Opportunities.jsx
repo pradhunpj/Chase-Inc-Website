@@ -132,7 +132,7 @@ export default function Opportunities() {
   }, []);
 
   return (
-    <div className="pt-24 pb-20 bg-slate-50 min-h-screen">
+    <div className="pt-24 pb-20 bg-white/50 backdrop-blur min-h-screen">
       <div className="container mx-auto px-6">
         <SectionHeading 
           subtitle="Career Roadmap"
