@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom'; // Import Link
 import Button from './Button';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
+
+ // Hook for navigation
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation(); // To check which page we are on
-
+  const navigate = useNavigate();
   // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
@@ -64,12 +67,17 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Button 
+          <Link to="/apply">
+            <Button 
             variant={showSolidNav ? 'primary' : 'outline'} 
             className={!showSolidNav && 'text-white border-white hover:bg-white hover:text-slate-900'}
+            onClick={() => navigate('/apply')}
           >
             Apply Now
           </Button>
+          
+          </Link>
+          
         </div>
 
         {/* MOBILE MENU BUTTON */}

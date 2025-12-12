@@ -13,6 +13,9 @@ import About from './pages/About';
 import Opportunities from './pages/Opportunities';
 import Gallery from './pages/Gallery';
 import Background from './components/Background';
+import AdminApplications from './pages/AdminApplications';
+import Apply from './pages/Apply';
+
 
 export default function App() {
   return (
@@ -32,6 +35,8 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/opportunities" element={<Opportunities />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/app-check" element={<AdminApplications />} />
+            <Route path="/apply" element={<Apply />} />
           </Routes>
         </div>
         
